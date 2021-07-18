@@ -17,6 +17,6 @@ Some of the things we do with Clava you could implement directly on a compiler s
 
 Clava uses the concept of "join points" to refer to points of interest that can be selected in the underlying AST. They work as a wrapper around the AST nodes, and are a key concept in the LARA framework which allows to reuse the same technology across source-to-source compilers for different languages.
 
-The image below shows the available join points in Clava, and they class hierarchy relationships:
+The image below shows the available join points in Clava, and their class hierarchy relationships:
 
 ![Clava Join Point Hierarchy](https://raw.githubusercontent.com/specs-feup/clava/master/ClavaWeaver/clava_join_point_hierarchy.png)
