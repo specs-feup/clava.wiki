@@ -1,6 +1,6 @@
 # Introduction
 
-Clava is a C/C++ (and OpenCL and CUDA...) source-to-source compiler. It parses code into an Abstract-Syntax Tree (AST), which you can analyze or transform with a custom script and generate the code again.
+Clava is a C/C++ (and OpenCL and CUDA...) source-to-source compiler. It parses code into an Abstract-Syntax Tree (AST), which you can analyze or transform a custom script and generate the code again.
 
 It is based on the [LARA framework](https://github.com/specs-feup/lara-framework), so it uses LARA scripts (basically JavaScript) to analyze and transform the AST.
 
