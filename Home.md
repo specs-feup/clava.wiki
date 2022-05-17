@@ -12,6 +12,9 @@ Some of the things we do with Clava you could implement directly on a compiler s
 * Gradual learning curve: you can start with simple examples, and advance to more complex transformations gradually;
 * No compiler lock-in: you can do analyses/transformations with Clava, and then use any compiler to compile your code;
 
+# Examples
+
+* [[Static Call Graph|StaticCallGraph]]
  
 # Clava AST
 
