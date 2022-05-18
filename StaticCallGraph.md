@@ -57,15 +57,15 @@ println(Graphs.toDot(functionGraphFull));</code></pre>
 The method `StaticCallGraph.build()` returns a `StaticCallGraph` instance, which contains:
 
 * `.graph`, which returns a [Cytoscape](https://js.cytoscape.org/) version of the call graph;
-* `.functions`, an object which maps functions (using `$function.signature` as key) to graph nodes;
+* `.functions`, an object which maps functions (using `$function.astId` as key) to graph nodes;
 * `.getNode($function)`, which returns the corresponding node of the given function (if a node was created for that function);
 
 Each node contains a data object, that you can obtain by calling the function `.data()`, which contains:
 
-* `function`, the $function AST node that corresponds to this graph node;
+* `.function`, the $function AST node that corresponds to this graph node;
 
 Each edge contains a data object, that you can obtain by calling the function `.data()`, which contains:
 
-* `calls`, an array of $call AST nodes that corresponds to each call that contributed to this edge;
+* `.calls`, an array of $call AST nodes that corresponds to each call that contributed to this edge;
 
  
