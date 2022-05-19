@@ -10,7 +10,7 @@ In some cases it might be useful to treat all those cases as the same function, 
 
 Consider the following C code:
 
-```
+```C
 void foo();
 
 void foo() {
@@ -24,9 +24,9 @@ void bar();
 void bar();
 ```
 
-This snippet:
+This Clava snippet:
 
-```
+```JavaScript
 for(const $function of Query.search("function", {isCanonical: true})) {
 	println("Canonical function " + $function.signature + " at line " + $function.line);
 }
