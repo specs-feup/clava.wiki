@@ -6,9 +6,9 @@ We will be using the [clava.graphs.StaticCallGraph](https://specs-feup.github.io
 
 ## Example 1 - Full Application Graph
 
-To generate the static call graph for the available code of the application, we can just write the following:
+To generate the static call graph for the available code of the application, we can write the following Clava snippet:
 
-```
+```JavaScript
 laraImport("clava.graphs.StaticCallGraph");
 
 var fullGraph = StaticCallGraph.build().graph;
