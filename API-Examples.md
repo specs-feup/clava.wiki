@@ -61,7 +61,7 @@ Each node represents a function of the source code, and an edge represents a cal
 Now consider we only want the static call graph of the code relative to a single function (e.g. `foo1`), we can write the following:
 
 ```JavaScript
-var functionGraph = StaticCallGraph.build(<b>Query.search("function", "foo1").first(), false</b>);
+var functionGraph = StaticCallGraph.build(Query.search("function", "foo1").first(), false);
 ```
 
 Which will generate this graph:
@@ -75,7 +75,7 @@ In this graph we only have code related to the provided function.
 To go beyond the code of the function, we can enable the option `visitCalls` (which is true by default):
 
 ```JavaScript
-var functionGraphFull = StaticCallGraph.build(Query.search("function", "foo1").first()<b>, true</b>);
+var functionGraphFull = StaticCallGraph.build(Query.search("function", "foo1").first(), true);
 ``` 
 
 This way, we are able to see the full call graph, starting from the given function:
@@ -85,7 +85,7 @@ This way, we are able to see the full call graph, starting from the given functi
 We can also provide a call as the starting point of the graph, the following code produces the same graph above:
 
 ```JavaScript
-var functionGraphFull = StaticCallGraph.build(<b>Query.search("function", "main").search("call", "foo1")</b>.first());
+var functionGraphFull = StaticCallGraph.build(Query.search("function", "main").search("call", "foo1").first());
 ```
 
 
