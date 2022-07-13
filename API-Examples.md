@@ -23,13 +23,7 @@ var staticCallGraph = StaticCallGraph.build();
 println(Graphs.toDot(staticCallGraph.graph, dotFormatter));
 ```
 
-Example where `foo2()` has a definition, but it was not visited (due to the static call graph build options):
-
-![image](https://user-images.githubusercontent.com/5724365/178718465-316beae5-a6e5-4991-a24a-44d96ae11f40.png)
- 
-Example where `foo3()` does not have an implementation, only a declaration:
-
-![image](https://user-images.githubusercontent.com/5724365/178718574-8a1fcdf7-81f0-4124-84d3-ce204afc0c35.png)
+Alternatively you could write `staticCallGraph.toDot()`, this is the default formatter used by the `StaticCallGraph` instance.
 
 
 # Static Call Graph 
@@ -51,7 +45,7 @@ println(fullGraph.toDot());
 
 Which will generate this graph:
 
-[[/images/static_call_graph_1.png|Static Call Graph for the full program]]
+![image](https://user-images.githubusercontent.com/5724365/178760790-3d6a6739-ae11-4c73-a249-a53e1bcd8fa6.png)
 
 Each node represents a function of the source code, and an edge represents a call from the source function to the target function, and the label of the edge the number of times the function was called inside the function (statically).
 
@@ -66,9 +60,10 @@ var functionGraph = StaticCallGraph.build(Query.search("function", "foo1").first
 
 Which will generate this graph:
 
-[[/images/static_call_graph_2.png|Static Call Graph for the function foo1]]
+![image](https://user-images.githubusercontent.com/5724365/178718465-316beae5-a6e5-4991-a24a-44d96ae11f40.png)
 
-In this graph we only have code related to the provided function.
+In this graph we only have code related to the provided function. Notice that since the implementation of `foo2()` has calls to other functions but it was not visited, it appears as a grey node.
+
 
 ## Example 3 - Full Single Function Graph
 
@@ -80,7 +75,10 @@ var functionGraphFull = StaticCallGraph.build(Query.search("function", "foo1").f
 
 This way, we are able to see the full call graph, starting from the given function:
 
-[[/images/static_call_graph_3.png|Static Call Graph for the function foo1 and other functions it calls]]
+![image](https://user-images.githubusercontent.com/5724365/178718574-8a1fcdf7-81f0-4124-84d3-ce204afc0c35.png)
+
+Since `foo3()` does not have an implementation, only a declaration, its box appears dashed.
+
 
 We can also provide a call as the starting point of the graph, the following code produces the same graph above:
 
