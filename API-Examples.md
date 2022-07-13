@@ -10,11 +10,9 @@ The formatter is optional, and is an instance of [lara.graphs.DotFormatter](http
 
 Using a Clava static call graph as an example, the formatter below makes a node with a dashed line if the corresponding function does not have an implementation, and fills the node if it has an implementation but was not visited:
 
-```
-const dotFormatter = new DotFormatter();
+<pre><code>const dotFormatter = new DotFormatter();
 dotFormatter.addNodeAttribute("style=dashed", node => Graphs.isLeafNode(node) && !node.data().hasImplementation());
-dotFormatter.addNodeAttribute("style=filled", node => Graphs.isLeafNode(node) && node.data().hasCalls());
-```
+dotFormatter.addNodeAttribute("style=filled", node => Graphs.isLeafNode(node) && node.data().hasCalls());</code></pre>
 
 To generate the graph in DOT format from the static call graph:
 
@@ -23,11 +21,11 @@ var staticCallGraph = StaticCallGraph.build();
 println(Graphs.toDot(staticCallGraph.graph, dotFormatter));
 ```
 
-Example where foo2() has a definition, but it was not visited (due to the static call graph build options):
+Example where `foo2()` has a definition, but it was not visited (due to the static call graph build options):
 
 ![image](https://user-images.githubusercontent.com/5724365/178718465-316beae5-a6e5-4991-a24a-44d96ae11f40.png)
  
-Example where foo3() does not have an implementation, only a declaration:
+Example where `foo3()` does not have an implementation, only a declaration:
 
 ![image](https://user-images.githubusercontent.com/5724365/178718574-8a1fcdf7-81f0-4124-84d3-ce204afc0c35.png)
 
@@ -45,8 +43,8 @@ To generate the static call graph for the available code of the application, we 
 ```JavaScript
 laraImport("clava.graphs.StaticCallGraph");
 
-var fullGraph = StaticCallGraph.build().graph;
-println(Graphs.toDot(fullGraph));
+var fullGraph = StaticCallGraph.build();
+println(fullGraph.toDot());
 ```
 
 Which will generate this graph:
