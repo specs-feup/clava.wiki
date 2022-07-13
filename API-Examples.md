@@ -1,3 +1,37 @@
+# Graphs
+
+The LARA framework provides a base API for graphs based on [Cytoscape.js](https://js.cytoscape.org/), available in the package `lara.graphs`. 
+
+## Outputting DOT from graph
+
+The utility class [lara.graphs.Graphs](https://specs-feup.github.io/clava/api/lara.graphs.Graphs.html) contains the method `.toDot(graph, formatter)` that can be used to output the graph in the [Graphviz DOT format](https://graphviz.org/doc/info/lang.html).
+
+The formatter is optional, and is an instance of [lara.graphs.DotFormatter](https://specs-feup.github.io/clava/api/lara.graphs.DotFormatter.html).
+
+Using a Clava static call graph as an example, the formatter below makes a node with a dashed line if the corresponding function does not have an implementation, and fills the node if it has an implementation but was not visited:
+
+```
+const dotFormatter = new DotFormatter();
+dotFormatter.addNodeAttribute("style=dashed", node => Graphs.isLeafNode(node) && !node.data().hasImplementation());
+dotFormatter.addNodeAttribute("style=filled", node => Graphs.isLeafNode(node) && node.data().hasCalls());
+```
+
+To generate the graph in DOT format from the static call graph:
+
+```
+var staticCallGraph = StaticCallGraph.build();
+println(Graphs.toDot(staticCallGraph.graph, dotFormatter));
+```
+
+Example where foo2() has a definition, but it was not visited (due to the static call graph build options):
+
+![image](https://user-images.githubusercontent.com/5724365/178718465-316beae5-a6e5-4991-a24a-44d96ae11f40.png)
+ 
+Example where foo3() does not have an implementation, only a declaration:
+
+![image](https://user-images.githubusercontent.com/5724365/178718574-8a1fcdf7-81f0-4124-84d3-ce204afc0c35.png)
+
+
 # Static Call Graph 
 
 We will be using the [clava.graphs.StaticCallGraph](https://specs-feup.github.io/clava/api/clava.graphs.StaticCallGraph.html), with the C code in [this file](https://github.com/specs-feup/clava/blob/c4098cb700aaed008969673bda0db2105a96cb17/ClavaWeaver/resources/clava/test/api/c/src/static_call_graph.c) as example.
