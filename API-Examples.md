@@ -10,13 +10,15 @@ The formatter is optional, and is an instance of [lara.graphs.DotFormatter](http
 
 Using a Clava static call graph as an example, the formatter below makes a node with a dashed line if the corresponding function does not have an implementation, and fills the node if it has an implementation but was not visited:
 
-<pre><code>const dotFormatter = new DotFormatter();
+```JavaScript
+const dotFormatter = new DotFormatter();
 dotFormatter.addNodeAttribute("style=dashed", node => Graphs.isLeafNode(node) && !node.data().hasImplementation());
-dotFormatter.addNodeAttribute("style=filled", node => Graphs.isLeafNode(node) && node.data().hasCalls());</code></pre>
+dotFormatter.addNodeAttribute("style=filled", node => Graphs.isLeafNode(node) && node.data().hasCalls());
+```
 
 To generate the graph in DOT format from the static call graph:
 
-```
+```JavaScript
 var staticCallGraph = StaticCallGraph.build();
 println(Graphs.toDot(staticCallGraph.graph, dotFormatter));
 ```
@@ -58,8 +60,8 @@ Each node represents a function of the source code, and an edge represents a cal
 
 Now consider we only want the static call graph of the code relative to a single function (e.g. `foo1`), we can write the following:
 
-<pre><code>var functionGraph = StaticCallGraph.build(<b>Query.search("function", "foo1").first()</b>).graph;
-println(Graphs.toDot(functionGraph));</code></pre>
+<pre><code>var functionGraph = StaticCallGraph.build(<b>Query.search("function", "foo1").first(), false</b>);
+println(functionGraph.toDot());</code></pre>
 
 Which will generate this graph:
 
@@ -69,10 +71,10 @@ In this graph we only have code related to the provided function.
 
 ## Example 3 - Full Single Function Graph
 
-To go beyond the code of the function, we can enable the option `visitCalls`:
+To go beyond the code of the function, we can enable the option `visitCalls` (which is true by default):
 
-<pre><code>var functionGraphFull = StaticCallGraph.build(Query.search("function", "foo1").first()<b>, true</b>).graph;
-println(Graphs.toDot(functionGraphFull));</code></pre>
+<pre><code>var functionGraphFull = StaticCallGraph.build(Query.search("function", "foo1").first()<b>, true</b>);
+println(functionGraphFull.toDot());</code></pre>
 
 This way, we are able to see the full call graph, starting from the given function:
 
@@ -80,8 +82,8 @@ This way, we are able to see the full call graph, starting from the given functi
 
 We can also provide a call as the starting point of the graph, the following code produces the same graph above:
 
-<pre><code>var functionGraphFull = StaticCallGraph.build(<b>Query.search("function", "main").search("call", "foo1")</b>.first(), true).graph;
-println(Graphs.toDot(functionGraphFull));</code></pre>
+<pre><code>var functionGraphFull = StaticCallGraph.build(<b>Query.search("function", "main").search("call", "foo1")</b>.first());
+println(functionGraphFull.toDot());</code></pre>
 
 
 ## Static Call Graph API
