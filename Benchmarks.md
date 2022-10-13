@@ -56,13 +56,12 @@ function main() {
 		bench.execute();
 	}
 }
-
 main()
 ```
 
 # Benchmark Descriptions
 
-In this section, we describe what each of our built-in benchmark suites, in terms of their possible input sizes, programming language and purpose.
+In this section, we describe each of our built-in benchmark suites in terms of their possible input sizes, programming language and purpose.
 
 ## CHStone
 
