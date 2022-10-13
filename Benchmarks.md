@@ -1,6 +1,6 @@
 Clava comes with an extensible set of pre-packaged benchmark suites, and allows you to easily integrate your own. The advantages of doing this are plenty, as they allow you to apply code transformations programmatically (i.e., one benchmark at a time), while also allowing you to automatically compile and execute those benchmarks at will. This is opposed to the usual Clava workflow, which applies code transformations indiscriminately to every input file, while leaving the burden of compilation and execution to the developer.
 
-## Including a benchmark suite
+# Including a benchmark suite
 
 There are two ways of including a benchmark suite, depending on their origin:
 
@@ -8,7 +8,7 @@ There are two ways of including a benchmark suite, depending on their origin:
 
 - **To use your own benchmarks**: to use your own benchmark suites, you should create a folder structure similar to the built-in benchmarks, and further create your own JavaScript files with the required logic (e.g., to manage input files/options). You can add it to Clava by including your local benchmark folder in the "Includes Folder" prompt in the Clava options tab.
 
-## Using a benchmark suite
+# Using a benchmark suite
 
 After you include your benchmark suite, you can use it in the following way. This is just an example of basic usage, and you can check the [documentation](https://specs-feup.github.io/clava/api/lara.benchmark.BenchmarkSet.html) of the `BenchmarkSet` and `BenchmarkInstance` classes for more information.
 
@@ -60,11 +60,11 @@ function main() {
 main()
 ```
 
-## Benchmark Descriptions
+# Benchmark Descriptions
 
 In this section, we describe what each of our built-in benchmark suites, in terms of their possible input sizes, programming language and purpose.
 
-### CHStone
+## CHStone
 
 [CHStone](https://ieeexplore.ieee.org/document/4541637) is a set of kernels used to evaluate High-level Synthesis applications, as well as to generate some IP components, such as arithmetic operators. Include with `https://github.com/specs-feup/clava-benchmarks.git?folder=CHStone`.
 
@@ -83,7 +83,7 @@ In this section, we describe what each of our built-in benchmark suites, in term
 | motion    | C        | N             | A motion vector decoder for the MPEG-2 video format                                           |
 | sha       | C        | N             | An implementation of the SHA (secure hashing algorithm) to produce an   hash code of an input |
 
-### HiFlipVX
+## HiFlipVX
 
 [HiFlipVX](https://link.springer.com/chapter/10.1007/978-3-030-17227-5_12) is an object detection library aimed at FPGAs. Considering it is a library, we focus only on the example application it provides, which makes use of most of the library's functionality in order to manipulate an input image. Include with `https://github.com/specs-feup/clava-benchmarks.git?folder=HiFlipVX`.
 
@@ -91,7 +91,7 @@ In this section, we describe what each of our built-in benchmark suites, in term
 |-----------|----------|---------------|------------------------------------|
 | v2        | C++      | N             | Object detection library for FPGAs |
 
-### LSU
+## LSU
 
 [LSU](http://people.csail.mit.edu/smcc/projects/single-file-programs/) is a set of large real-world applications distributed as a single file. Include with `https://github.com/specs-feup/clava-benchmarks.git?folder=LSU`.
 
@@ -102,7 +102,7 @@ In this section, we describe what each of our built-in benchmark suites, in term
 | oggend    | C        | SMALL         | Encoding tool for Ogg Vorbis, a lossy audio compressing scheme |
 | gcc       | C        | SMALL, LARGE  | GNU C compiler                                                 |
 
-### NAS
+## NAS
 
 [NAS](https://www.nas.nasa.gov/software/npb.html) is a set of benchmarks used to evaluate the parallel performance of supercomputers. Include with `https://github.com/specs-feup/clava-benchmarks.git?folder=NAS`.
 
@@ -118,7 +118,7 @@ In this section, we describe what each of our built-in benchmark suites, in term
 | SP        | C        | S, W, A, B, C, D, E | Scalar Penta-diagonal solver (application)                                                              |
 | UA        | C        | S, W, A, B, C, D    | Unstructured Adaptive mesh, dynamic and irregular memory access   (application)                         |
 
-### Parboil
+## Parboil
 
 [Parboil](http://impact.crhc.illinois.edu/parboil/parboil.aspx) is a suite of complex applications from several fields, such as bioinformatics, physics and mathematics. Include with `https://github.com/specs-feup/clava-benchmarks.git?folder=Parboil`.
 
@@ -136,7 +136,7 @@ In this section, we describe what each of our built-in benchmark suites, in term
 | stencil      | C++      | default, small       | An iterative Jacobi stencil operation over a 3D grid                                                                                               |
 | tpacf        | C++      | large, medium, small | Implementation of a Two Point Angular Correlation Function, used for the   statistical analysis of the spatial distribution of astronomical bodies |
 
-### PolyBench
+## PolyBench
 
 [PolyBench](https://github.com/MatthiasJReisinger/PolyBenchC-4.2.1) is a set of 30 kernels with static control flow (i.e., no branching). Include with `https://github.com/specs-feup/clava-benchmarks.git?folder=Polybench`.
 
@@ -172,7 +172,7 @@ In this section, we describe what each of our built-in benchmark suites, in term
 | trisolv     | C        | MINI, SMALL, MEDIUM, LARGE, EXTRALARGE | Triangular solver                                       |
 | trmm        | C        | MINI, SMALL, MEDIUM, LARGE, EXTRALARGE | Triangular matrix-multiply                              |
 
-### Rosetta
+## Rosetta
 
 [Rosetta](https://dl.acm.org/doi/10.1145/3174243.3174255) is a set of complex image processing and machine learning applications used to evaluate FPGA optimizations. We present a CPU-friendly version in our distribution. Include with `https://github.com/specs-feup/clava-benchmarks.git?folder=Rosetta`.
 
