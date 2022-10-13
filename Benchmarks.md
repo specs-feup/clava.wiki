@@ -14,6 +14,8 @@ There are two ways of including a benchmark suite, depending on their origin:
 
 After you include your benchmark suite, you can use it in the following way. This is just an example of basic usage, and you can check the [documentation](https://specs-feup.github.io/clava/api/lara.benchmark.BenchmarkSet.html) of the `BenchmarkSet` and `BenchmarkInstance` classes for more information.
 
+Compilation requires you to have CMake installed on your system, as well as a C/C++ compiler.
+
 ```
 // include the benchmark suite(s) you want to use
 laraImport("lara.benchmark.RosettaBenchmarkSet");
