@@ -14,10 +14,11 @@ Some of the things we do with Clava you could implement directly on a compiler s
 
 # Examples
 
+* [[Standard Environment|Standard Environment]] - Functions and objects readily available without imports.
+
 * [[Attributes Examples|Attributes Examples]] - Examples of the attributes in the [Clava Language Specification](https://specs.fe.up.pt/tools/clava/language_specification.html).
 
 * [[API Examples|API Examples]] - Examples of the [Clava API](https://specs-feup.github.io/clava/api/index.html).
-
 
 * [[Benchmarks|Benchmarks]] - How to use the built-in benchmarks.
  
