@@ -101,6 +101,34 @@ In this section, we describe each of our built-in benchmark suites in terms of t
 | oggend    | C        | SMALL         | Encoding tool for Ogg Vorbis, a lossy audio compressing scheme |
 | gcc       | C        | SMALL, LARGE  | GNU C compiler                                                 |
 
+## MachSuite
+
+[MachSuite](https://github.com/breagen/MachSuite) is a set of 19 benchmarks designed to mimic low-level kernels suitable for hardware acceleration. Info below is directly adapted from [the official docs](https://breagen.github.io/MachSuite/). The names of some benchmarks were modified so that they can all exist at the same directory level (e.g., the `sort` folder has two subfolders with the benchmarks `merge` and `radix`; these are flattened into `sort-merge` and `sort-radix`). Include with `https://github.com/specs-feup/clava-benchmarks.git?folder=MachSuite`. 
+
+| Benchmark     | Language | Input options | Description                                                                          |
+| ------------- | -------- | ------------- | ------------------------------------------------------------------------------------ |
+| aes           | C        | D             | The Advanced Encryption Standard, a common block cipher.                             |
+| backprop      | C        | D             | A simple method for training neural networks.                                        |
+| bfs-bulk      | C        | D             | Data-oriented version of breadth-first search.                                       |
+| bfs-queue     | C        | D             | The “expanding-horizon” version of breadth-first search.                             |
+| fft-strided   | C        | D             | Recursive formulation of the Fast Fourier Transform.                                 |
+| fft-transpose | C        | D             | A two-level FFT optimized for a small, fixed-size butterfly.                         |
+| gemm-blocked  | C        | D             | Naive, O(n3) algorithm for dense matrix multiplication.                              |
+| gemm-ncubed   | C        | D             | A blocked version of matrix multiplication, with better locality.                    |
+| kmp           | C        | D             | The Knuth-Morris-Pratt string matching algorithm.                                    |
+| md-grid       | C        | D             | n-body molecular dynamics, using k-nearest neighbors to compute only local forces.   |
+| md-knn        | C        | D             | n-body molecular dynamics, using spatial decomposition to compute only local forces. |
+| nw            | C        | D             | A dynamic programming algorithm for optimal sequence alignment.                      |
+| sort-merge    | C        | D             | The mergesort algorithm, on an integer array.                                        |
+| sort-radix    | C        | D             | Sorts an integer array by comparing 4-bits blocks at a time.                         |
+| spmv-crs      | C        | D             | Sparse matrix-vector multiplication, using variable-length neighbor lists.           |
+| spmv-ellpack  | C        | D             | Sparse matrix-vector multiplication, using fixed-size neighbor lists.                |
+| stencil-2d    | C        | D             | A two-dimensional stencil computation, using a 9-point square stencil.               |
+| stencil-3d    | C        | D             | A three-dimensional stencil computation, using a 7-point von Neumann stencil.        |
+| viterbi       | C        | D             | A dynamic programing method for computing probabilities on a Hidden Markov model.    |
+
+
+
 ## NAS
 
 [NAS](https://www.nas.nasa.gov/software/npb.html) is a set of benchmarks used to evaluate the parallel performance of supercomputers. Include with `https://github.com/specs-feup/clava-benchmarks.git?folder=NAS`.
