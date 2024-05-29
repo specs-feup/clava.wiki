@@ -17,7 +17,7 @@ Compilation requires you to have CMake installed on your system, as well as a C/
 ```
 // include the benchmark suite(s) you want to use
 laraImport("lara.benchmark.RosettaBenchmarkSet");
-laraImport("weaver.WeaverJps");
+laraImport("weaver.Query");
 
 function main() {
 	//create a BenchmarkSet object
@@ -37,7 +37,7 @@ function main() {
 		// now everything is ready for you to do your analysis and transformations
 		// in this example, we're just printing the name of every function
 		var funNames = [];
-		for (var elem of WeaverJps.search("function")) {
+		for (var elem of Query.search("function")) {
 			if (elem.isImplementation) {
 				funNames.push(elem.name);
 			}
